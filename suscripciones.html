@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PetVision — Próxima App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Roboto", sans-serif;
+      background: #f4f5f7;
+      color: #222;
+    }
+
+    header {
+      background: #1f1f27;
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    header .brand {
+      font-size: 1.6em;
+      font-weight: 700;
+    }
+
+    header nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+    }
+
+    /* ================= Banner ================= */
+    .hero {
+      background: linear-gradient(135deg, #1f1f27, #3a3a45);
+      color: #fff;
+      padding: 70px 30px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.4em;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.2em;
+      margin-top: 10px;
+      opacity: .85;
+    }
+
+    /* ============ Contenedor de características ============ */
+    .features {
+      max-width: 1100px;
+      margin: 50px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      padding: 0 20px;
+    }
+
+    .feature-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: .3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .feature-card img {
+      width: 90px;
+      margin-bottom: 15px;
+      opacity: .9;
+    }
+
+    .feature-card h3 {
+      margin: 10px 0;
+      font-size: 1.3em;
+      color: #1f1f27;
+    }
+
+    .feature-card p {
+      font-size: .95em;
+      color: #444;
+    }
+
+    /* ============ Mockup ============ */
+    .mockup-section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .mockup-section img {
+      width: 60%;
+      max-width: 400px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    /* ============ Call to Action ============ */
+    .cta {
+      text-align: center;
+      padding: 60px 20px;
+      background: #1f1f27;
+      color: #fff;
+    }
+
+    .cta h2 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    .cta p {
+      font-size: 1.1em;
+      opacity: .8;
+      margin-bottom: 25px;
+    }
+
+    .cta button {
+      background: #ffcc00;
+      color: #1f1f27;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .cta button:hover {
+      background: #e6b800;
+      transform: scale(1.05);
+    }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      color: #777;
+      font-size: .9em;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">🐾 PetVision</div>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="tienda.html">Tienda</a>
+    <a href="suscripciones.html">Próxima App</a>
+  </nav>
+</header>
+
+<!-- ================= Banner ================= -->
+<section class="hero">
+  <h1>La nueva App de PetVision está por llegar</h1>
+  <p>Más inteligente, más rápida y ahora con funciones exclusivas para tus mascotas.</p>
+</section>
+
+<!-- ================= Características ================= -->
+<section class="features">
+  <div class="feature-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/194/194279.png">
+    <h3>Escaneo inteligente</h3>
+    <p>Escanea el código QR de tu mascota y accede a su perfil, salud, alertas y ubicación.</p>
+  </div>
+
+  <div class="feature-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png">
+    <h3>Monitoreo en tiempo real</h3>
+    <p>Sigue los pasos de tu mascota con seguimiento GPS (si tu collar lo soporta).</p>
+  </div>
+
+  <div class="feature-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/942/942748.png">
+    <h3>Tienda integrada</h3>
+    <p>Compra alimentos, accesorios y premios directamente desde la app.</p>
+  </div>
+
+  <div class="feature-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/3595/3595455.png">
+    <h3>Historial y salud</h3>
+    <p>Vacunas, visitas al veterinario, medicamentos y recordatorios automáticos.</p>
+  </div>
+
+  <div class="feature-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/3208/3208707.png">
+    <h3>Perfiles personalizados</h3>
+    <p>Crea varios perfiles con foto, edad, raza y detalles importantes.</p>
+  </div>
+
+  <div class="feature-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/3176/3176290.png">
+    <h3>Modo comunidad</h3>
+    <p>Encuentra mascotas perdidas, ayuda a otros dueños y comparte consejos.</p>
+  </div>
+</section>
+
+<!-- ================= Mockup ================= -->
+<section class="mockup-section">
+  <h2>Lo que verás muy pronto</h2>
+  <p>Un diseño completamente renovado y más moderno.</p>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxXd0piF96p7m5whrQdIEv_sKpKgwA5P-CbA&s" alt="Mockup de App (ejemplo)">
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta">
+  <h2>¿Quieres ser de los primeros en probarla?</h2>
+  <p>Regístrate para recibir acceso anticipado y actualizaciones exclusivas.</p>
+
+  <button onclick="alert('Pronto podrás registrarte. Esta función aún no está activa.')">
+    Notificarme cuando esté lista
+  </button>
+</section>
+
+<footer>
+  PetVision © 2025 — La tecnología para tus mejores amigos 🐶🐱
+</footer>
+
+</body>
+</html>

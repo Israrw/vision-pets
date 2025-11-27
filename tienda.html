@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PetVision — Tienda</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+   /* --- Reset básico --- */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background: linear-gradient(160deg, #646975, #4f5361); color: #333; line-height: 1.4; }
+
+/* --- Topbar --- */
+header.topbar {
+  background: rgba(79,83,97,0.95);
+  color: #fff;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+}
+header .brand { font-size: 1.6rem; font-weight: bold; letter-spacing: 1px; }
+header nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 18px;
+  font-weight: 500;
+  transition: color 0.3s, transform 0.2s;
+}
+header nav a:hover {
+  color: #f0c14b;
+  transform: scale(1.05);
+}
+
+/* --- Contenedor principal --- */
+main.container {
+  max-width: 1200px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+
+/* --- Títulos --- */
+h2, h3 { margin-bottom: 12px; color: #fff; text-shadow: 1px 1px 4px rgba(0,0,0,0.5);}
+.small { font-size: 0.85rem; color: #ddd; }
+
+/* --- Grid de productos --- */
+#products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* --- Tarjetas de productos --- */
+.product-card {
+  background: linear-gradient(145deg, #f8f9fb, #e3e6ea);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+}
+.product-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  transition: transform 0.3s;
+}
+.product-card:hover img {
+  transform: scale(1.05);
+}
+.product-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.product-info strong { font-size: 1rem; color: #2d2d2d; }
+.product-info .price { font-weight: 700; color: #1f1f1f; }
+
+/* --- Botones --- */
+.btn {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.btn:hover { opacity: 0.95; transform: translateY(-2px); }
+.btn-primary { background: linear-gradient(135deg, #f0c14b, #f5d469); color: #333; box-shadow: 0 4px 10px rgba(0,0,0,0.15);}
+.btn-ghost { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+.btn-ghost:hover { background: rgba(255,255,255,0.35); }
+
+/* --- Carrito --- */
+#cart { margin-top: 16px; }
+.mini-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  margin-bottom: 10px;
+  transition: background 0.3s, transform 0.2s;
+}
+.mini-item:hover { background: rgba(255,255,255,0.2); transform: translateX(2px);}
+.mini-item img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.mini-item input[type=number] {
+  width: 60px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* --- Tarjeta carrito --- */
+.cart-card {
+  background: linear-gradient(145deg, #f8f9fb, #e3e6ea);
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  margin-top: 20px;
+}
+.cart-card div.total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  margin-top: 12px;
+  color: #333;
+}
+.cart-card .cart-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🐾 PetVision</div>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="alimentos.html">Alimentos</a>
+      <a href="suscripciones.html">Suscripciones</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2>Tienda</h2>
+        <div class="small">Artículos de cuidado y protección</div>
+      </div>
+
+      <div id="products" style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"></div>
+
+      <div style="margin-top:18px" class="card">
+        <h3>Carrito</h3>
+        <div id="cart"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+          <div class="small">Total:</div>
+          <div style="font-weight:800" id="cartTotal">$0</div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn" id="checkout">Pagar</button>
+          <button class="btn ghost" id="clearCart">Vaciar carrito</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=> {
+       const products = [
+   {id:'PRD-1', name:'Collar básico', price:120, desc:'Collar resistente, talla S/M', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCIPHqLZqe8u3F9WF8DaOF3PdG2MdllhJExA&s'},  // tu base64 original
+  {id:'PRD-2', name:'Placa identificadora', price:90, desc:'Acero inoxidable, grabado', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ05QS752S5cQ4mdx4U2RFoKTaoddzZSUGsAg&s'},  // ejemplo placa mascotas
+
+  // Productos con imágenes de stock confiables
+  {id:'PRD-3', name:'Comida perros 2 kg', price:480, desc:'Alto en proteína para perros adultos', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_z7mZG7AOIERcU-idIZXc6zwuwd1ANMPkYQ&s'},
+  {id:'PRD-4', name:'Comida perros 5 kg', price:900, desc:'Ideal para perros grandes', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWDRt2kfwtX1B8ywJC-e-vF8gtRgvvt88JPg&s'},
+  {id:'PRD-5', name:'Comida para gatos 1.5 kg', price:420, desc:'Rico en taurina y vitaminas', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZXMiEkh0L1Ppcc7XoWtebHyLer9SvYS5RlQ&s'},
+  {id:'PRD-6', name:'Snack dental perros', price:150, desc:'Mantiene los dientes limpios', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXEU_pMQkyy-h_eZin0lPAKGbMHJRPrPQ6dg&s'},
+  {id:'PRD-7', name:'Snack gatos', price:130, desc:'Bocadillos saludables', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThehg73ID1skrwpNi_B719vPRYuKm0iCe17g&s'},
+  {id:'PRD-8', name:'Cama perro mediano', price:600, desc:'Cómoda y lavable', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwZEKJBk_ToXhUoRJGy3-aRc1ee1RZ6KMJMw&s'},
+  {id:'PRD-9', name:'Cama gato', price:480, desc:'Suave y confortable para gatos', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQl19pFru5Df1XxU8uyQrw653Wx3_2Sat2Tw&s'},
+  {id:'PRD-10', name:'Juguete mordedor perro', price:220, desc:'Duradero y seguro', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_jcNy6HyERVgBdXxQaRNcPQdja8zsXxaExA&sttps://images.pexels.com/photos/165967/pexels-photo-165967.jpeg'},
+  {id:'PRD-11', name:'Juguete interactivo gato', price:250, desc:'Estimula la actividad física', img:'https://m.media-amazon.com/images/I/61R9yynPdzL._AC_UF1000,1000_QL80_.jpg'},
+
+  {id:'PRD-12', name:'Correa perro 1.5 m', price:180, desc:'Resistente y cómoda', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU041bIEJT22kYoIIQ5ATPC81s_lkyqcIRzA&s'},
+  {id:'PRD-13', name:'Arnés perro pequeño', price:250, desc:'Cómodo y ajustable', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQchwH__ZCot8LgbkbvbSZ9cRsJo0O5mTW6nw&s'},
+  {id:'PRD-14', name:'Rascador gato', price:340, desc:'Entretenimiento diario', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZYVyD4slAEtijcanZpLwBKShGoZ3Eq8qn7A&s'},
+  {id:'PRD-15', name:'Bol de comida acero', price:120, desc:'Fácil de limpiar', img:'https://i5.walmartimages.com/asr/97470963-8fe4-4c9d-aacd-5ce6aa5fd9cc.2da5e103db9bf62c99e8b59ed79c45c9.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF'},
+  {id:'PRD-16', name:'Botella agua mascotas', price:150, desc:'Portátil y práctica', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcCoINnAni2LQr--VvlaXJydXLPwK1YESthQ&s'},
+  {id:'PRD-17', name:'Transportadora gatos', price:780, desc:'Segura y ventilada', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLDQ9cZtXKPTG6Atvs-mTQPz5q3m3U0ozauw&s'},
+  {id:'PRD-18', name:'Transportadora perros pequeños', price:950, desc:'Cómoda y ligera', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLu5bsH63hwqAjw2IHpeZOGa6Co3y5KnGXIw&s'},
+  {id:'PRD-19', name:'Arena gatos 5 kg', price:220, desc:'Absorbente y sin polvo', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpbm5Czjb6K5Wm7VE5fQnZLAmkDvyZ37URyw&s'},
+  {id:'PRD-20', name:'Arena gatos perfumada', price:240, desc:'Neutraliza olores', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS89W71x0UD3AfP3365YiNe1XfwxnFHGQl57Q&s'}
+];
+
+
+      let cart = JSON.parse(localStorage.getItem('pv_cart') || '[]');
+      function formatPrice(n){ return '$' + (n).toFixed(2); }
+
+      function renderProducts(){
+        const el = document.getElementById('products');
+        el.innerHTML = '';
+        products.forEach(p=>{
+          const d = document.createElement('div');
+          d.className = 'card';
+          d.innerHTML = `
+            <img src="${p.img}" alt="${p.name}" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <strong>${p.name}</strong>
+                <div class="small">${p.desc}</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-weight:800">${formatPrice(p.price)}</div>
+                <button class="btn" data-id="${p.id}" style="margin-top:8px">Añadir</button>
+              </div>
+            </div>
+          `;
+          el.appendChild(d);
+          d.querySelector('button').onclick = () => {
+            const existing = cart.find(x=>x.id===p.id);
+            if(existing) existing.qty++;
+            else cart.push({...p, qty:1});
+            localStorage.setItem('pv_cart', JSON.stringify(cart));
+            renderCart();
+          };
+        });
+      }
+
+      function calcTotal(){
+        return cart.reduce((s,i)=> s + (i.price * (i.qty||1)), 0);
+      }
+
+      function renderCart(){
+        const el = document.getElementById('cart');
+        el.innerHTML = '';
+        if(!cart.length){
+          el.innerHTML = '<div class="small">Carrito vacío</div>';
+          document.getElementById('cartTotal').textContent = formatPrice(0);
+          return;
+        }
+        cart.forEach((c,i)=>{
+          const d = document.createElement('div');
+          d.className = 'mini-item';
+          d.innerHTML = `
+            <div style="display:flex;gap:8px;align-items:center">
+              <img src="${c.img}" style="width:48px;height:48px;object-fit:cover;border-radius:8px">
+              <div><div>${c.name}</div><div class="small">${formatPrice(c.price)}</div></div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input type="number" min="1" value="${c.qty||1}" style="width:64px;padding:6px;border-radius:8px;border:1px solid #ddd" data-i="${i}">
+              <button class="btn ghost" data-r="${i}">Eliminar</button>
+            </div>
+          `;
+          el.appendChild(d);
+        });
+
+        el.querySelectorAll('input[type=number]').forEach(inp=>{
+          inp.onchange = ()=>{
+            const idx = Number(inp.dataset.i);
+            const val = Math.max(1, Number(inp.value)||1);
+            cart[idx].qty = val;
+            localStorage.setItem('pv_cart', JSON.stringify(cart));
+            renderCart();
+          };
+        });
+
+        el.querySelectorAll('button[data-r]').forEach(btn=>{
+          btn.onclick = ()=>{
+            const idx = Number(btn.dataset.r);
+            cart.splice(idx,1);
+            localStorage.setItem('pv_cart', JSON.stringify(cart));
+            renderCart();
+          };
+        });
+
+        document.getElementById('cartTotal').textContent = formatPrice(calcTotal());
+      }
+
+      document.getElementById('checkout').onclick = ()=>{
+        if(!cart.length) return alert('Carrito vacío');
+        const total = calcTotal();
+        alert('Pago simulado por ' + total.toFixed(2) + '. Gracias por tu compra.');
+        cart = [];
+        localStorage.removeItem('pv_cart');
+        renderCart();
+      };
+
+      document.getElementById('clearCart').onclick = ()=>{
+        if(!confirm('Vaciar carrito?')) return;
+        cart = [];
+        localStorage.removeItem('pv_cart');
+        renderCart();
+      };
+
+      renderProducts();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
